@@ -3,23 +3,27 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/h4ckf0r0day/yt-down-mcp"><img src="https://img.shields.io/badge/GitHub-1a1a1a?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
-  <a href="https://github.com/h4ckf0r0day/yt-down-mcp/releases"><img src="https://img.shields.io/badge/Releases-1a1a1a?style=for-the-badge&logo=github&logoColor=white" alt="Releases" /></a>
+  <a href="https://github.com/muel2962/yt-down-mcp"><img src="https://img.shields.io/badge/GitHub-1a1a1a?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
+  <a href="https://github.com/muel2962/yt-down-mcp/releases"><img src="https://img.shields.io/badge/Releases-1a1a1a?style=for-the-badge&logo=github&logoColor=white" alt="Releases" /></a>
   <img src="https://img.shields.io/badge/Python-3.10+-1a1a1a?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/OpenCode-MCP-1a1a1a?style=for-the-badge" alt="OpenCode MCP" />
 </p>
 
 <p align="center">
+  <strong>English</strong> | <a href="./README.ko.md">한국어</a>
+</p>
+
+<p align="center">
   <strong>YouTube downloader &amp; analyzer for OpenCode.</strong><br>
   Download full videos or specific time ranges, extract frames, audio and
-  subtitles — all chainable by the LLM.
+  subtitles - all chainable by the LLM.
 </p>
 
 ---
 
 yt-down-mcp is a Model Context Protocol (MCP) server for OpenCode. It wraps
 `yt-dlp` and `ffmpeg` so an LLM can download YouTube videos (or just a
-clip), pull subtitles, extract frames and audio, and concatenate clips —
+clip), pull subtitles, extract frames and audio, and concatenate clips -
 returning local file paths that chain naturally into further analysis.
 
 ## Features
@@ -31,7 +35,7 @@ returning local file paths that chain naturally into further analysis.
 - Fetch subtitles / transcripts (auto-captions supported)
 - Concatenate multiple clips into one video
 - List previously downloaded files
-- Every tool returns JSON with local paths → LLM-chainable
+- Every tool returns JSON with local paths - LLM-chainable
 
 ## Install
 
@@ -44,7 +48,7 @@ returning local file paths that chain naturally into further analysis.
 ### From source
 
 ```bash
-git clone https://github.com/h4ckf0r0day/yt-down-mcp.git
+git clone https://github.com/muel2962/yt-down-mcp.git
 cd yt-down-mcp
 
 # One-shot install (creates venv, installs deps, prints MCP config)
@@ -150,10 +154,10 @@ environment variable or the `output_dir` argument.
 
 ## Troubleshooting
 
-- **`ffmpeg not found`** — install ffmpeg and add it to PATH, then restart
+- **`ffmpeg not found`** - install ffmpeg and add it to PATH, then restart
   OpenCode.
-- **Download fails** — check network connectivity and the video URL.
-- **MCP not connected** — run `opencode mcp list` and inspect
+- **Download fails** - check network connectivity and the video URL.
+- **MCP not connected** - run `opencode mcp list` and inspect
   `~/.local/share/opencode/log/opencode.log`.
 
 ## License
