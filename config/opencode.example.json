@@ -1,0 +1,13 @@
+{
+  "mcp": {
+    "servers": {
+      "youtube": {
+        "type": "local",
+        "command": [
+          "PYTHON_PATH",
+          "SERVER_PATH"
+        ]
+      }
+    }
+  }
+}
