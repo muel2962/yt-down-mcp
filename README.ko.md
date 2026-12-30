@@ -15,17 +15,20 @@
 
 <p align="center">
   <strong>OpenCode용 YouTube 다운로더 &amp; 분석기.</strong><br>
-  전체 영상 또는 특정 시간 구간만 다운로드하고, 프레임/오디오/자막을 추출합니다.
-  LLM이 단계별로 체이닝할 수 있습니다.
+  전체 영상 또는 특정 시간 구간만 다운로드하고, 프레임/오디오/자막을 추출한다.
+  LLM이 단계별로 체이닝할 수 있다.
 </p>
 
 ---
 
-yt-down-mcp는 OpenCode용 Model Context Protocol(MCP) 서버입니다.
-`yt-dlp`와 `ffmpeg`를 감싸서 LLM이 YouTube 영상을 다운로드(또는 클립만)
-하고, 자막을 가져오며, 프레임/오디오를 추출하고, 클립을 연결할 수 있게 합니다.
-모든 도구는 로컬 파일 경로를 JSON으로 반환하므로 LLM이 자연스럽게
-체이닝할 수 있습니다.
+yt-down-mcp는 OpenCode용 Model Context Protocol(MCP) 서버이다. `yt-dlp`와
+`ffmpeg`를 감싸서 LLM이 YouTube 영상을 다운로드(또는 클립만)하고, 자막을
+가져오며, 프레임/오디오를 추출하고, 클립을 연결할 수 있게 한다. 모든 도구는
+로컬 파일 경로를 JSON으로 반환하므로 LLM이 자연스럽게 체이닝할 수 있다.
+
+가장 중요한 점은 다운로드와 분석을 하나의 흐름으로 묶는다는 것이다. 이는
+구간 지정 다운로드를 통해 쉽게 확인할 수 있다. 전체 영상을 받을 필요 없이
+필요한 구간만 잘라내면 대역폭과 시간을 모두 절약할 수 있다.
 
 ## 주요 기능
 
@@ -56,8 +59,8 @@ cd yt-down-mcp
 python install.py
 ```
 
-스크립트는 `.venv`를 생성하고 `yt-dlp`, `fastmcp`를 설치하며,
-`ffmpeg` 설치 여부를 확인하고 OpenCode MCP 설정 JSON을 출력합니다.
+이 스크립트는 `.venv`를 생성하고 `yt-dlp`, `fastmcp`를 설치하며,
+`ffmpeg` 설치 여부를 확인하고 OpenCode MCP 설정 JSON을 출력한다.
 
 ### ffmpeg 설치
 
@@ -75,7 +78,7 @@ sudo apt install ffmpeg
 ### OpenCode에 MCP 서버 등록
 
 `install.py` 출력의 JSON을 프로젝트의 `.opencode/opencode.json` 또는
-전역 설정(`~/.config/opencode/opencode.json`)의 `mcp.servers`에 추가합니다.
+전역 설정(`~/.config/opencode/opencode.json`)의 `mcp.servers`에 추가한다.
 
 예시:
 
@@ -96,7 +99,7 @@ sudo apt install ffmpeg
 }
 ```
 
-Windows에서는 경로 구분자를 `\\`로 이스케이프하세요.
+Windows에서는 경로 구분자를 `\\`로 이스케이프한다.
 
 ### OpenCode 재시작
 
@@ -104,7 +107,7 @@ Windows에서는 경로 구분자를 `\\`로 이스케이프하세요.
 opencode service restart
 ```
 
-또는 OpenCode를 다시 실행합니다. 다음 명령으로 연결을 확인합니다.
+또는 OpenCode를 다시 실행한다. 다음 명령으로 연결을 확인한다.
 
 ```bash
 opencode mcp list
@@ -113,7 +116,7 @@ opencode mcp list
 
 ## 빠른 시작
 
-OpenCode 채팅에서 자연어로 요청하면 LLM이 적절한 도구를 호출합니다.
+OpenCode 채팅에서 자연어로 요청하면 LLM이 적절한 도구를 호출한다.
 
 ```text
 "이 영상 정보 알려줘: https://www.youtube.com/watch?v=..."
@@ -131,8 +134,8 @@ OpenCode 채팅에서 자연어로 요청하면 LLM이 적절한 도구를 호�
 
 ### 출력 경로
 
-기본 저장 위치는 `~/youtube-mcp-downloads`입니다.
-환경변수 `YOUTUBE_DOWNLOAD_DIR` 또는 `output_dir` 인자로 변경할 수 있습니다.
+기본 저장 위치는 `~/youtube-mcp-downloads`이다.
+환경변수 `YOUTUBE_DOWNLOAD_DIR` 또는 `output_dir` 인자로 변경할 수 있다.
 
 ## 도구 목록
 
@@ -149,7 +152,7 @@ OpenCode 채팅에서 자연어로 요청하면 LLM이 적절한 도구를 호�
 
 ## 수동 실행
 
-MCP 서버를 직접 실행하여 동작을 확인할 수 있습니다.
+MCP 서버를 직접 실행하여 동작을 확인할 수 있다.
 
 ```bash
 # Linux / macOS
@@ -161,11 +164,18 @@ MCP 서버를 직접 실행하여 동작을 확인할 수 있습니다.
 
 ## 문제 해결
 
+설치가 무조건적으로 성공하는 것은 아니다. `ffmpeg`가 빠져 있거나 경로가
+잘못되면 도구가 동작하지 않는다. 이는 다음과 같이 확인할 수 있다.
+
 - **`ffmpeg not found`** — ffmpeg를 설치하고 PATH에 추가한 뒤 OpenCode를
-  재시작하세요.
-- **다운로드 실패** — 네트워크 연결과 영상 URL을 확인하세요.
+  재시작한다.
+- **다운로드 실패** — 네트워크 연결과 영상 URL을 확인한다.
 - **MCP 미연결** — `opencode mcp list`와
-  `~/.local/share/opencode/log/opencode.log`를 확인하세요.
+  `~/.local/share/opencode/log/opencode.log`를 확인한다.
+
+따라서 설치 환경을 점검함에 따라 안정적인 동작을 만들어 나가야 한다.
+이 프로젝트에서 진정 필요한 것은 도구를 무조건적으로 실행하려는 것이
+아니라, 자국의 환경과 시스템의 안정을 함께 지켜내는 것이다.
 
 ## 라이선스
 
