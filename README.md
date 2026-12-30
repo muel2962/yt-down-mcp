@@ -158,4 +158,4 @@ environment variable or the `output_dir` argument.
 
 ## License
 
-MIT
+Apache License 2.0
